@@ -1,10 +1,17 @@
 # serveltySDA
 
-Projekt szkoleniowy (SDA): prosty „tweeter” na Servletach/JSP + Hibernate + MySQL, budowany do WAR.
-Dane dostępowe do bazy czytane są ze zmiennych środowiskowych (`HibernateUtil`), skrypty SQL w `src/main/SQL`.
+Szkoleniowa aplikacja "Tweeter" (kurs SDA): servlety + JSP + Hibernate + MySQL, pakowana do WAR.
+Status: ćwiczenie szkoleniowe, nie do użycia produkcyjnego (hasła użytkowników są porównywane jawnym tekstem).
 
+## Wymagania
+Java 8+ (sprawdzone na 21), Maven, MySQL, kontener servletów (Tomcat 9 / Jetty).
+
+## Konfiguracja
+Połączenie z bazą pochodzi ze zmiennych środowiskowych (kropki w nazwach zamieniane na `_`):
+`hibernate_connection_username`, `hibernate_connection_password`, `hibernate_connection_url`
+(adres bazy bez nazwy; nazwa bazy = nazwa użytkownika). Schemat: `src/main/SQL/create.sql`.
+
+## Budowanie
 ```bash
-mvn package   # target/serveltySDA-1.0-SNAPSHOT.war -> wdrożenie na Tomcat
+mvn -B package   # target/*.war
 ```
-
-Uwaga: hasła użytkowników są przechowywane i porównywane jawnym tekstem — kod tylko do nauki.
